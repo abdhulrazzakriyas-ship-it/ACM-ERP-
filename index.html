@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a66c2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ATASO Cheques" />
+  <title>ATASO BOOK INDUSTRIES — Cheque Management System</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
+  <link rel="stylesheet" href="./main.css" />
+  <link rel="stylesheet" href="./components.css" />
+  <link rel="stylesheet" href="./print.css" media="print" />
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div id="app-root">
+    <!-- Auth View (visible by default until session is verified) -->
+    <div id="auth-container" class="auth-shell">
+      <div class="auth-card" style="text-align:center;">
+        <h2 style="margin-top:0;">ATASO BOOK INDUSTRIES</h2>
+        <p class="text-muted">Loading Cheque Management System...</p>
+      </div>
+    </div>
+
+    <!-- Authenticated App Shell -->
+    <div id="main-shell" class="app-shell hidden">
+      <!-- Desktop Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-brand">
+          <div class="brand-logo">A</div>
+          <div>
+            <div class="brand-title" id="brand-company-name">ATASO BOOK INDUSTRIES</div>
+            <div class="brand-sub">Cheque Management</div>
+          </div>
+        </div>
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+          <div id="sidebar-user-info" class="user-chip"></div>
+          <button id="btn-logout-desktop" class="btn btn-ghost btn-sm w-full">Sign Out</button>
+        </div>
+      </aside>
+
+      <!-- Mobile Sidebar Drawer Overlay -->
+      <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+
+      <!-- Main Content Area -->
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="btn-menu-toggle" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+          </div>
+          <div class="topbar-search">
+            <input type="search" id="global-search-input" class="input search-input"
+              placeholder="Search ref, cheque #, customer, phone, bank, amount..." autocomplete="off" />
+            <div id="global-search-results" class="search-dropdown hidden"></div>
+          </div>
+          <div class="topbar-actions">
+            <button id="conn-status-pill" class="conn-pill conn-connected" title="Cloud Sync Status">Connected</button>
+            <button id="btn-qr-lookup" class="icon-btn" title="Open by Cheque Ref / QR" aria-label="QR Lookup">⌁</button>
+            <button id="btn-theme-toggle" class="icon-btn" title="Toggle Light/Dark" aria-label="Toggle Theme">◐</button>
+          </div>
+        </header>
+
+        <main id="page-content" class="page-content"></main>
+      </div>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+        <button class="bottom-nav-item" data-route="dashboard">
+          <span class="bnav-icon">◫</span><span class="bnav-label">Home</span>
+        </button>
+        <button class="bottom-nav-item" data-route="cheques">
+          <span class="bnav-icon">⌸</span><span class="bnav-label">Cheques</span>
+        </button>
+        <button class="bottom-nav-item" data-route="deposit-schedule">
+          <span class="bnav-icon">◷</span><span class="bnav-label">Schedule</span>
+        </button>
+        <button class="bottom-nav-item" data-route="collections">
+          <span class="bnav-icon">⇄</span><span class="bnav-label">Handovers</span>
+        </button>
+        <button class="bottom-nav-item" id="btn-mobile-more">
+          <span class="bnav-icon">•••</span><span class="bnav-label">More</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Global Modal & Toast Container -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-container"></div>
+  <div id="print-area" class="print-only"></div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      var auth = document.getElementById('auth-container');
+      auth.classList.remove('hidden');
+      auth.innerHTML = '<div class="auth-card"><h2>ATASO BOOK INDUSTRIES</h2><p>Browsers block ES Modules when opening <code>index.html</code> directly from a folder (<code>file://</code>).</p><p><strong>To run locally:</strong> Open PowerShell in this folder, run <code>npx.cmd serve . -l 8080</code>, then open <code>http://localhost:8080</code>.</p><p><strong>Or:</strong> Upload these files to GitHub and open your GitHub Pages / HTTPS URL.</p></div>';
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
